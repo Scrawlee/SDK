@@ -1,0 +1,97 @@
+{
+  "config": {
+    "ask_name": false,
+    "data": {
+      "best": {
+        "rank": "asc",
+        "scope": "public",
+        "value": {
+          "max": 100,
+          "min": -5,
+          "step_max": 2.5,
+          "type": "int",
+          "write": "decrease"
+        },
+        "who": "everyone"
+      },
+      "flags": {
+        "scope": "own",
+        "value": {
+          "items": {
+            "type": "bool"
+          },
+          "max_items": 8,
+          "type": "list"
+        },
+        "who": "everyone"
+      },
+      "mood": {
+        "scope": "public",
+        "value": {
+          "default": "calm",
+          "type": "enum",
+          "values": [
+            "happy",
+            "calm",
+            "busy # not a comment"
+          ]
+        },
+        "who": "everyone"
+      },
+      "notes": {
+        "scope": "shared",
+        "value": {
+          "key": {
+            "type": "enum",
+            "values": [
+              "a",
+              "b"
+            ]
+          },
+          "max_entries": 50,
+          "type": "map",
+          "value": {
+            "fields": {
+              "at": {
+                "min": 0.5,
+                "type": "number"
+              },
+              "text": {
+                "max_length": 30,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "who": "everyone"
+      },
+      "seen": {
+        "scope": "own",
+        "value": {
+          "default": false,
+          "type": "bool",
+          "write": "once"
+        },
+        "who": "everyone"
+      },
+      "title": {
+        "scope": "shared",
+        "value": {
+          "default": "Hello: #1 \"quoted\"",
+          "max_length": 80,
+          "type": "string"
+        },
+        "who": "creator"
+      }
+    },
+    "rooms": {
+      "pair": {
+        "max_members": 2,
+        "messages": {},
+        "state": {}
+      }
+    },
+    "sign_in": "required"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "scrawlee",
+  "version": "0.1.0",
+  "description": "Talk to Scrawlee from a Scrawl: cloud data, live rooms, and more to come.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://www.scrawlee.com/docs",
+  "keywords": ["scrawlee", "cloud", "multiplayer", "realtime", "web app", "browser game"],
+  "sideEffects": false,
+  "files": ["dist"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./vue": { "types": "./dist/vue.d.ts", "default": "./dist/vue.js" },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "vue": { "optional": true }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "prepublishOnly": "npm run check && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "esbuild": "0.25.12",
+    "react": "19.3.1",
+    "typescript": "5.9.3",
+    "vue": "3.5.46"
+  },
+  "engines": { "node": ">=18" }
+}

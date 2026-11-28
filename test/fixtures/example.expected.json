@@ -1,0 +1,138 @@
+{
+  "config": {
+    "ask_name": true,
+    "data": {
+      "counter": {
+        "rate": {
+          "count": 10,
+          "per": "min"
+        },
+        "scope": "shared",
+        "value": {
+          "default": 0,
+          "step_max": 1.0,
+          "type": "int",
+          "write": "add"
+        },
+        "who": "everyone"
+      },
+      "grid": {
+        "rate": {
+          "count": 30,
+          "per": "min"
+        },
+        "scope": "shared",
+        "value": {
+          "key": {
+            "max_length": 16,
+            "pattern": "^[0-9]+,[0-9]+$",
+            "type": "string"
+          },
+          "max_entries": 10000,
+          "type": "map",
+          "value": {
+            "type": "enum",
+            "values": [
+              "x",
+              "y",
+              "z"
+            ]
+          }
+        },
+        "who": "everyone"
+      },
+      "profile": {
+        "scope": "own",
+        "value": {
+          "fields": {
+            "items": {
+              "items": {
+                "max_length": 40,
+                "type": "string"
+              },
+              "max_items": 50,
+              "type": "list"
+            },
+            "level": {
+              "max": 100,
+              "min": 0,
+              "type": "int"
+            }
+          },
+          "type": "object"
+        },
+        "who": "everyone"
+      },
+      "score": {
+        "rank": "desc",
+        "scope": "public",
+        "value": {
+          "type": "number",
+          "write": "increase"
+        },
+        "who": "everyone"
+      },
+      "status": {
+        "scope": "public",
+        "value": {
+          "max_length": 20,
+          "pattern": "[A-Za-z0-9 ]+",
+          "type": "string"
+        },
+        "who": "everyone"
+      }
+    },
+    "rooms": {
+      "lobby": {
+        "max_members": 32,
+        "messages": {
+          "signal": {
+            "rate": {
+              "count": 2,
+              "per": "s"
+            },
+            "value": {
+              "type": "enum",
+              "values": [
+                "x",
+                "y"
+              ]
+            }
+          }
+        },
+        "state": {}
+      },
+      "match": {
+        "max_members": 4,
+        "messages": {
+          "update": {
+            "rate": {
+              "count": 30,
+              "per": "s"
+            },
+            "value": {
+              "fields": {
+                "a": {
+                  "type": "number"
+                },
+                "b": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "state": {
+          "phase": {
+            "default": 0,
+            "max": 10,
+            "min": 0,
+            "type": "int"
+          }
+        }
+      }
+    },
+    "sign_in": "optional"
+  }
+}

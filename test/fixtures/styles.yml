@@ -1,0 +1,45 @@
+---
+cloud:
+  sign_in: "required"   # quoted on purpose
+  name: none
+  data:
+    title:
+      scope: shared
+      who: creator
+      type: string
+      max_length: 80
+      default: "Hello: #1 \"quoted\""
+    mood:
+      scope: public
+      type: enum
+      values:
+        - happy
+        - 'calm'
+        - "busy # not a comment"
+      default: calm
+    flags: {
+      scope: own, type: list, max_items: 8,
+      items: { type: bool }
+    }
+    best:
+      scope: public
+      type: int
+      write: decrease
+      step_max: 2.5
+      rank: asc
+      min: -5
+      max: +100
+    seen: { scope: own, type: bool, write: once, default: false }
+    notes:
+      scope: shared
+      type: map
+      max_entries: 50
+      key: { type: enum, values: [a, b] }
+      value:
+        type: object
+        fields:
+          text: { type: string, max_length: 30 }
+          at: { type: number, min: 0.5 }
+  rooms:
+    pair:
+      max_members: 2

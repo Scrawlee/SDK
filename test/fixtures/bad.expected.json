@@ -1,0 +1,64 @@
+{
+  "problems": [
+    {
+      "line": 14,
+      "message": "unknown key extra (expected data, name, rooms, sign_in, types)",
+      "path": "cloud"
+    },
+    {
+      "line": 3,
+      "message": "\"Big\" is not a valid name (1 to 32 lowercase letters, digits or _, starting with a letter)",
+      "path": "cloud.data.Big"
+    },
+    {
+      "line": 4,
+      "message": "\"everyone\" is not one of shared, own, public",
+      "path": "cloud.data.x.scope"
+    },
+    {
+      "line": 5,
+      "message": "missing max_length",
+      "path": "cloud.data.y"
+    },
+    {
+      "line": 6,
+      "message": "unknown type thing (built in: int, number, bool, string, enum, object, list, map; or one defined under cloud.types)",
+      "path": "cloud.data.z.type"
+    },
+    {
+      "line": 7,
+      "message": "min is larger than max",
+      "path": "cloud.data.w"
+    },
+    {
+      "line": 7,
+      "message": "\"grow\" is not one of set, add, increase, decrease, once",
+      "path": "cloud.data.w.write"
+    },
+    {
+      "line": 8,
+      "message": "only a public int or number can be ranked",
+      "path": "cloud.data.r.rank"
+    },
+    {
+      "line": 9,
+      "message": "use [A-Za-z0-9_] or [ ] instead of \\w or \\s (and no \\b)",
+      "path": "cloud.data.q.pattern"
+    },
+    {
+      "line": 10,
+      "message": "\"5/week\" is not a rate (a number from 1 to 10000, then /s, /min, /hour or /day, such as 30/min)",
+      "path": "cloud.data.t.rate"
+    },
+    {
+      "line": 12,
+      "message": "100 is outside 2 to 64",
+      "path": "cloud.rooms.a.max_members"
+    },
+    {
+      "line": 13,
+      "message": "missing max_members",
+      "path": "cloud.rooms.b"
+    }
+  ]
+}

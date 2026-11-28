@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://www.scrawlee.com/schema/scrawlee.yml.json
+cloud:
+  sign_in: optional
+  name: ask
+
+  types:
+    profile:
+      type: object
+      fields:
+        level: { type: int, min: 0, max: 100 }
+        items: { type: list, max_items: 50, items: { type: string, max_length: 40 } }
+
+  data:
+    counter: { scope: shared, type: int, default: 0, write: add, step_max: 1, rate: 10/min }
+    grid:
+      scope: shared
+      type: map
+      max_entries: 10000
+      rate: 30/min
+      key: { type: string, max_length: 16, pattern: '^[0-9]+,[0-9]+$' }
+      value: { type: enum, values: [x, y, z] }
+    profile: { scope: own, type: profile }
+    score: { scope: public, type: number, write: increase, rank: desc }
+    status: { scope: public, type: string, max_length: 20, pattern: '[A-Za-z0-9 ]+' }
+
+  rooms:
+    lobby:
+      max_members: 32
+      messages:
+        signal: { type: enum, values: [x, y], rate: 2/s }
+    match:
+      max_members: 4
+      state:
+        phase: { type: int, min: 0, max: 10, default: 0 }
+      messages:
+        update: { type: object, rate: 30/s, fields: { a: { type: number }, b: { type: number } } }

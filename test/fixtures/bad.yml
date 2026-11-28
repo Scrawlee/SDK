@@ -1,0 +1,14 @@
+cloud:
+  data:
+    Big: { scope: shared, type: int }
+    x: { scope: everyone, type: int }
+    y: { scope: own, type: string }
+    z: { scope: shared, type: thing }
+    w: { scope: shared, type: int, min: 5, max: 1, write: grow }
+    r: { scope: public, type: string, max_length: 5, rank: desc }
+    q: { scope: shared, type: string, max_length: 5, pattern: '\w+' }
+    t: { scope: shared, type: int, rate: 5/week }
+  rooms:
+    a: { max_members: 100 }
+    b: { messages: {} }
+  extra: 1
