@@ -1,5 +1,7 @@
 # scrawlee
 
+[![npm](https://img.shields.io/npm/v/scrawlee)](https://www.npmjs.com/package/scrawlee)
+
 Talk to Scrawlee from a Scrawl. Today: **cloud data**, values saved and shared through Scrawlee, and **rooms**, people connected to your Scrawl at the same time. More will come in the same package.
 
 - No dependencies, a few KB.
