@@ -5,15 +5,40 @@
   "license": "MIT",
   "type": "module",
   "homepage": "https://www.scrawlee.com/docs",
-  "keywords": ["scrawlee", "cloud", "multiplayer", "realtime", "web app", "browser game"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Scrawlee/SDK.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Scrawlee/SDK/issues"
+  },
+  "keywords": [
+    "scrawlee",
+    "cloud",
+    "multiplayer",
+    "realtime",
+    "web app",
+    "browser game"
+  ],
   "sideEffects": false,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
-    "./vue": { "types": "./dist/vue.d.ts", "default": "./dist/vue.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
     "./package.json": "./package.json"
   },
   "peerDependencies": {
@@ -21,8 +46,12 @@
     "vue": ">=3.3"
   },
   "peerDependenciesMeta": {
-    "react": { "optional": true },
-    "vue": { "optional": true }
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -37,5 +66,7 @@
     "typescript": "5.9.3",
     "vue": "3.5.46"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

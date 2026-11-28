@@ -6,7 +6,7 @@ Everything is in English: code, comments, docs, errors.
 
 ## Commands
 
-- `npm ci`
+- `npm ci` (Node 22.18 or newer to work on the package: the tests run TypeScript directly; the package itself runs anywhere)
 - `npm run check` (TypeScript), `npm test` (unit tests with Node's runner, types stripped), `npm run build` (`dist/`)
 - `node test/browser.mjs` after a build: the local mode in two tabs and the bridge, in Chromium (needs Playwright, not a dependency).
 
