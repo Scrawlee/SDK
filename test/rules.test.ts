@@ -44,7 +44,8 @@ test('write rules', () => {
 	assert.equal(code(() => apply(counter, 'delete', 0, undefined)), 'rule:write');
 	const best: Ty = { type: 'number', write: 'increase' };
 	assert.equal(apply(best, 'set', 5, 6), 6);
-	assert.equal(code(() => apply(best, 'set', 5, 5)), 'rule:increase');
+	assert.equal(code(() => apply(best, 'set', 5, 4)), 'rule:increase');
+	assert.equal(apply(best, 'set', 5, 5), 5, 'the same value again changes nothing');
 	assert.equal(code(() => apply(best, 'add', 5, -1)), 'rule:write');
 	const once: Ty = { type: 'bool', write: 'once' };
 	assert.equal(apply(once, 'set', undefined, true), true);

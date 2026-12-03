@@ -132,8 +132,9 @@ export function apply(ty: Ty, op: Op, old: unknown, value: unknown, known = true
 			const o = num(old);
 			const n = num(value);
 			if (o !== undefined && n !== undefined) {
+				// The same value again is accepted and changes nothing.
 				const up = write === 'increase';
-				if ((up && n <= o) || (!up && n >= o)) throw rule(write, up ? 'this value can only increase' : 'this value can only decrease');
+				if ((up && n < o) || (!up && n > o)) throw rule(write, up ? 'this value can only increase' : 'this value can only decrease');
 				if (ty.step_max !== undefined && Math.abs(n - o) > ty.step_max) throw rule('step_max', `it changes by ${ty.step_max} at most at a time`);
 			}
 		}
