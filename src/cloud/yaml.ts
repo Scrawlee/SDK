@@ -54,7 +54,7 @@ function lines(src: string): Line[] {
 		.split(/\r?\n/)
 		.forEach((raw, i) => {
 			const n = i + 1;
-			const text = stripComment(raw).replace(/\s+$/, '');
+			const text = stripComment(raw).trimEnd();
 			if (!text.trim()) return;
 			const indent = text.length - text.trimStart().length;
 			if (text.slice(0, indent).includes('\t')) throw new YamlError(n, 'tabs cannot indent YAML: use spaces');

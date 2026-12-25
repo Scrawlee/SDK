@@ -12,7 +12,7 @@
 //   or `error {id, error}`;
 // - from the page: `state {state}`, `press {id}`, `problems {list}`.
 
-import { BRIDGE_WAIT, SITE } from '../site.ts';
+import { BRIDGE_WAIT, SITE, withoutEndSlashes } from '../site.ts';
 import type { Block, Button, Hud, HudItem, Layout, PageImage, PageState, Part, Row, Theme } from './types.ts';
 
 export interface PageOptions {
@@ -68,7 +68,7 @@ export class Page {
 	/** Changes how the package connects. Call it before anything else. */
 	configure(options: PageOptions) {
 		if (this.#starting) throw new Error('page.configure() must come before the first call');
-		if (options.site) this.#site = options.site.replace(/\/+$/, '');
+		if (options.site) this.#site = withoutEndSlashes(options.site);
 	}
 
 	/** Connects, and says how the Scrawl is shown. Every other call does it too. */

@@ -4,7 +4,7 @@
 
 import { CloudError, fromWire } from './errors.ts';
 import { BridgeLink, RemoteLink, type Frame, type Hello, type Link } from './links.ts';
-import { BRIDGE_WAIT, SITE } from '../site.ts';
+import { BRIDGE_WAIT, SITE, withoutEndSlashes } from '../site.ts';
 import { apply, check, target, type Op } from './rules.ts';
 import type { Config, Me, Mode, Person, Status, Variable } from './types.ts';
 
@@ -166,7 +166,7 @@ export class Cloud {
 	async #start(): Promise<Me> {
 		if (typeof window === 'undefined') throw new CloudError('unavailable', 'cloud data works in a browser only');
 		const o = this.#options;
-		const site = (o.site ?? SITE).replace(/\/+$/, '');
+		const site = withoutEndSlashes(o.site ?? SITE);
 		const host = location.hostname;
 		const scrawl = o.scrawl ?? (host.endsWith(APP_DOMAIN) ? host.slice(0, -APP_DOMAIN.length).split('.').at(-1) : undefined);
 		let link: Link | null = null;
